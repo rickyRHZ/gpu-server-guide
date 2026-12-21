@@ -18,7 +18,9 @@ For VS Code, install **Remote - SSH** and choose **Remote-SSH: Connect to Host**
 
 ## 2. Run a GPU check
 
-After signing in, use the **Git clone command in your welcome email** once to get the server-specific submission scripts. If you have already cloned them, skip that step. To submit the test, run the following on the server:
+After signing in, run the **Git clone command in your welcome email** once on the server. This puts the GPU test script (`gpu-check.sbatch`) and training template (`train.sbatch`) in `~/gpu-guide/`. If you already have them, skip the clone step.
+
+To submit the GPU test and check its status, run:
 
 ```bash
 cd "$HOME/gpu-guide"

@@ -66,11 +66,11 @@ function draw(id, locale) {
   labels = zh ? {
     title:"GPU 服务器使用指南", server:"服务器", search:"搜索本页内容", toc:"目录", none:"没有找到匹配的章节。",
     copy:"复制", copied:"已复制", manual:"请手动复制", local:"本地终端", downloads:"脚本下载",
-    note:"以下是通用 PyTorch 示例，使用模拟数据。请在已分配的 GPU 作业内运行。服务器专用的提交脚本见开户邮件。"
+    note:"以下是通用 PyTorch 示例，使用模拟数据。请在已分配的 GPU 作业内运行。服务器专用的提交脚本可通过开户邮件中的 Git 克隆命令获取。"
   } : {
     title:"GPU server guide", server:"Server", search:"Search this guide", toc:"Contents", none:"No matching sections.",
     copy:"Copy", copied:"Copied", manual:"Copy selection", local:"Local terminal", downloads:"Download scripts",
-    note:"These PyTorch examples use synthetic data. Run them inside an allocated GPU job. For server-specific submission scripts, follow your welcome email."
+    note:"These PyTorch examples use synthetic data. Run them inside an allocated GPU job. Download the server-specific submission scripts using the Git clone command in your welcome email."
   };
   document.documentElement.lang = zh ? "zh-CN" : "en";
   document.title = labels.title + " · " + sid + " | DKU MP";

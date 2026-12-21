@@ -18,7 +18,9 @@ ssh YOUR_USERNAME@SERVER_HOST
 
 ## 2. GPU 自检
 
-登录后，先执行**开户邮件中的 Git 克隆命令**，获取这台服务器专用的提交脚本。已克隆的用户可直接在服务器终端运行：
+登录后，在服务器上执行一次**开户邮件中的 Git 克隆命令**。GPU 自检脚本（`gpu-check.sbatch`）和训练模板（`train.sbatch`）会下载到 `~/gpu-guide/`。已克隆的用户可跳过这一步。
+
+提交 GPU 自检并查看任务状态：
 
 ```bash
 cd "$HOME/gpu-guide"

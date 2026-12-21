@@ -2,9 +2,9 @@
 
 **[English guide](https://rickyrhz.github.io/gpu-server-guide/#/182/en) · [中文指南](https://rickyrhz.github.io/gpu-server-guide/#/182/zh)**
 
-Connect, submit a GPU check and run your first training job. Use the address and server-specific submission scripts provided in your welcome email. This public handbook does not provide access to the servers.
+Connect using the server address in your welcome email. Run the Git clone command from that email on the server to download the submission scripts for your GPU check and training jobs. This public handbook does not provide access to the servers.
 
-登录服务器，完成 GPU 自检，提交第一个训练作业。服务器地址和专用作业模板请按开户邮件获取。网页无需登录即可阅读。
+使用开户邮件中的服务器地址登录，在服务器上执行邮件中的 Git 克隆命令，获取 GPU 自检和训练作业的提交脚本。网页无需登录即可阅读。
 
 | Server | English | 中文 |
 | --- | --- | --- |
