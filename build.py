@@ -10,7 +10,7 @@ from markdown_it import MarkdownIt
 ROOT = Path(__file__).resolve().parent
 LANG = {"en": "README.md", "zh": "README.zh-CN.md"}
 EXAMPLES = ["gpu_check.py", "train_example.py"]
-MD = MarkdownIt("commonmark", {"html": False})
+MD = MarkdownIt("commonmark", {"html": False}).enable("table")
 
 
 def guide(text):

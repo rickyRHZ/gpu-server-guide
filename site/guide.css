@@ -43,6 +43,12 @@ main{min-width:0;padding:44px 0 15vh;overflow-wrap:anywhere}
 h1,h2{color:var(--ink);line-height:1.24;text-wrap:balance}
 h1{font-size:clamp(32px,4vw,46px);letter-spacing:-.04em;margin:9px 0 14px}
 h2{font-size:25px;letter-spacing:-.02em;margin:0 0 15px}
+h3{color:var(--ink);font-size:19px;line-height:1.4;margin:26px 0 10px}
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45;font-variant-numeric:tabular-nums}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}
+th{background:var(--panel);color:var(--ink);font-weight:600}
+td:not(:first-child){white-space:nowrap}
+td code{display:block;width:fit-content;margin-top:3px}
 .lead{font-size:17px;color:var(--muted);max-width:76ch}
 section{padding:30px 0 10px;border-top:1px solid var(--line);margin-top:24px;scroll-margin-top:75px}
 p{margin:12px 0}
@@ -71,4 +77,5 @@ nav,#empty,#search{grid-column:1/-1}select,nav,input{margin:0}.side:not(.open) n
 main{padding-top:29px}h2{font-size:22px}pre{padding:11px}pre code{font-size:14px}.lead{font-size:16px}
 }
 @media(max-width:410px){.repo{display:none}.top,.layout{width:90%}}
+@media(max-width:540px){table{font-size:14px}th,td{padding:8px 5px}th:first-child{width:52%}td code{font-size:12px}}
 @media print{aside,header,button,.toolbar{display:none}.layout{display:block}pre{white-space:pre-wrap;break-inside:avoid}pre code{color:black}h2{break-after:avoid}}

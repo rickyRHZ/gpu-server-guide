@@ -46,7 +46,31 @@ cd "$HOME/my-project"
 cp -n "$HOME/gpu-guide/train.sbatch" ./train.sbatch
 ```
 
-Once you have reviewed your copy:
+### CPU and memory limits for GPU jobs
+
+Choose one GPU request in your project's `train.sbatch`. The limits below apply to the **whole job**, not to each device. Host RAM is separate from GPU memory (VRAM). The shared 16 GiB limit for the `cpu` preprocessing queue does not apply to GPU training.
+
+| GPU request | Max CPUs | Max host RAM |
+| --- | ---: | ---: |
+| 1 MIG instance `--gres=gpu:mig:1` | 16 | 28 GiB |
+| 1 full GPU `--gres=gpu:full:1` | 32 | 48 GiB |
+| 2 MIG instances `--gres=gpu:mig:2` | 32 | 56 GiB |
+| 1 full GPU + 1 MIG instance `--gres=gpu:full:1,gpu:mig:1` | 48 | 76 GiB |
+
+### How to request host RAM
+
+- **Without `--mem`**, Slurm allocates 2 GiB per requested CPU, up to the limit in the table. For example, 8 CPUs default to 16 GiB. With 1 MIG instance and 16 CPUs, the default is capped at 28 GiB, not 32 GiB.
+- **With `--mem`**, Slurm uses the total you specify and rejects requests above the limit. Do not use `--mem-per-cpu`. The supplied template sets `--cpus-per-task=8` and `--mem=24G`, so it requests 24 GiB, not 16 GiB.
+
+For example, to request a full GPU, 16 CPUs and 48 GiB of host RAM, replace the corresponding three `#SBATCH` lines in the template:
+
+```bash
+#SBATCH --gres=gpu:full:1
+#SBATCH --cpus-per-task=16
+#SBATCH --mem=48G
+```
+
+Save the template and submit it from your project folder:
 
 ```bash
 sbatch train.sbatch

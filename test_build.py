@@ -5,10 +5,22 @@ import re
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from xml.etree import ElementTree
 import build
 
 
 class TestGuides(unittest.TestCase):
+    def test_gpu_limits_match_across_languages(self):
+        guides = build.read_guides(build.ROOT / "docs")["182"]
+        limits = {}
+        for lang, guide in guides.items():
+            body = guide["sections"][2]["body"]
+            section = ElementTree.fromstring(f"<section>{body}</section>")
+            limits[lang] = [(row.findtext("td/code"), row[1].text, row[2].text)
+                            for row in section.findall("table/tbody/tr")]
+            self.assertEqual(len(limits[lang]), 4)
+        self.assertEqual(limits["en"], limits["zh"])
+
     def test_links_and_downloads(self):
         docs = build.ROOT / "docs"
         page = build.build()
