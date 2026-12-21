@@ -46,29 +46,26 @@ cd "$HOME/my-project"
 cp -n "$HOME/gpu-guide/train.sbatch" ./train.sbatch
 ```
 
-### CPU and memory limits for GPU jobs
+### Single MIG training: CPUs and host RAM
 
-Choose one GPU request in your project's `train.sbatch`. The limits below apply to the **whole job**, not to each device. Host RAM is separate from GPU memory (VRAM). The shared 16 GiB limit for the `cpu` preprocessing queue does not apply to GPU training.
-
-| GPU request | Max CPUs | Max host RAM |
-| --- | ---: | ---: |
-| 1 MIG instance `--gres=gpu:mig:1` | 16 | 28 GiB |
-| 1 full GPU `--gres=gpu:full:1` | 32 | 48 GiB |
-| 2 MIG instances `--gres=gpu:mig:2` | 32 | 56 GiB |
-| 1 full GPU + 1 MIG instance `--gres=gpu:full:1,gpu:mig:1` | 48 | 76 GiB |
-
-### How to request host RAM
-
-- **Without `--mem`**, Slurm allocates 2 GiB per requested CPU, up to the limit in the table. For example, 8 CPUs default to 16 GiB. With 1 MIG instance and 16 CPUs, the default is capped at 28 GiB, not 32 GiB.
-- **With `--mem`**, Slurm uses the total you specify and rejects requests above the limit. Do not use `--mem-per-cpu`. The supplied template sets `--cpus-per-task=8` and `--mem=24G`, so it requests 24 GiB, not 16 GiB.
-
-For example, to request a full GPU, 16 CPUs and 48 GiB of host RAM, replace the corresponding three `#SBATCH` lines in the template:
+The supplied `train.sbatch` requests one MIG instance. Keep `--gres=gpu:mig:1` and adjust the CPU and memory requests as needed. These lines are **already in the template**:
 
 ```bash
-#SBATCH --gres=gpu:full:1
-#SBATCH --cpus-per-task=16
-#SBATCH --mem=48G
+#SBATCH --gres=gpu:mig:1
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=24G
 ```
+
+| Resource | Template request | Limit per job |
+| --- | ---: | ---: |
+| CPUs | 8 | 16 |
+| Host RAM | 24 GiB | 28 GiB |
+
+- `--cpus-per-task` requests CPUs for each Slurm task. The template runs one task, so it requests 8 CPUs in total. This does not set PyTorch's `num_workers`.
+- `--mem` requests total host RAM for the job on this node, not RAM per CPU or GPU memory (VRAM). The template explicitly requests 24 GiB. To request 28 GiB, change that line to `#SBATCH --mem=28G` without increasing the CPU count. Do not use `--mem-per-cpu`.
+- **If you omit `--mem`**, the default is 2 GiB per requested CPU, capped at 28 GiB. For example, 8 CPUs get 16 GiB by default, while 16 CPUs get 28 GiB. Explicit requests above the limit are rejected.
+
+The shared RAM limit for the `cpu` preprocessing queue does not apply to GPU training. If you need more resources, contact support and describe your workload.
 
 Save the template and submit it from your project folder:
 

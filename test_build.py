@@ -10,16 +10,17 @@ import build
 
 
 class TestGuides(unittest.TestCase):
-    def test_gpu_limits_match_across_languages(self):
+    def test_mig_template_and_limits(self):
         guides = build.read_guides(build.ROOT / "docs")["182"]
-        limits = {}
         for lang, guide in guides.items():
-            body = guide["sections"][2]["body"]
-            section = ElementTree.fromstring(f"<section>{body}</section>")
-            limits[lang] = [(row.findtext("td/code"), row[1].text, row[2].text)
-                            for row in section.findall("table/tbody/tr")]
-            self.assertEqual(len(limits[lang]), 4)
-        self.assertEqual(limits["en"], limits["zh"])
+            with self.subTest(lang=lang):
+                body = guide["sections"][2]["body"]
+                section = ElementTree.fromstring(f"<section>{body}</section>")
+                limits = [(row[1].text, row[2].text) for row in section.findall("table/tbody/tr")]
+                self.assertEqual(limits, [("8", "16"), ("24 GiB", "28 GiB")])
+                requests = re.findall(r"--gres=([^<\s]+)", body)
+                self.assertEqual(set(requests), {"gpu:mig:1"})
+                self.assertIn("#SBATCH --cpus-per-task=8\n#SBATCH --mem=24G", body)
 
     def test_links_and_downloads(self):
         docs = build.ROOT / "docs"

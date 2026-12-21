@@ -46,29 +46,26 @@ cd "$HOME/my-project"
 cp -n "$HOME/gpu-guide/train.sbatch" ./train.sbatch
 ```
 
-### GPU 作业的 CPU 和内存上限
+### 单 MIG 训练：CPU 和主机内存
 
-在项目的 `train.sbatch` 中选择一种 GPU 组合。下表是**单个作业的总上限**，不是每张卡的额度。主机内存（RAM）和 GPU 显存是两种不同的资源。`cpu` 预处理队列共享的 16 GiB 上限不适用于 GPU 训练。
-
-| GPU 组合与申请参数 | CPU 上限 | 主机内存上限 |
-| --- | ---: | ---: |
-| 单个 MIG `--gres=gpu:mig:1` | 16 | 28 GiB |
-| 单张整卡 `--gres=gpu:full:1` | 32 | 48 GiB |
-| 两个 MIG `--gres=gpu:mig:2` | 32 | 56 GiB |
-| 整卡 + MIG `--gres=gpu:full:1,gpu:mig:1` | 48 | 76 GiB |
-
-### 如何设置主机内存
-
-- **省略 `--mem`**：每申请 1 个 CPU 默认分配 2 GiB，不超过表中对应的内存上限。例如，申请 8 个 CPU 默认分配 16 GiB；单个 MIG 申请 16 个 CPU 时，默认分配 28 GiB，而不是 32 GiB。
-- **指定 `--mem`**：按填写的总量申请，超过上限会被拒绝。不要用 `--mem-per-cpu`。示例模板已写明 `--cpus-per-task=8` 和 `--mem=24G`，所以申请的是 24 GiB，而不是 16 GiB。
-
-例如，单张整卡训练需要 16 个 CPU 和 48 GiB 主机内存时，用以下三行替换模板中对应的 `#SBATCH` 行：
+`train.sbatch` 已指定一个 MIG 实例。保留 `--gres=gpu:mig:1`，按需调整下面的 CPU 和内存申请。以下是模板中的三行，**不用重复添加**：
 
 ```bash
-#SBATCH --gres=gpu:full:1
-#SBATCH --cpus-per-task=16
-#SBATCH --mem=48G
+#SBATCH --gres=gpu:mig:1
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=24G
 ```
+
+| 资源 | 模板申请值 | 单个作业上限 |
+| --- | ---: | ---: |
+| CPU | 8 | 16 |
+| 主机内存 | 24 GiB | 28 GiB |
+
+- `--cpus-per-task` 指每个 Slurm 任务申请的 CPU 数。模板只运行一个任务，所以申请 8 个 CPU。这个数字不会自动设置 PyTorch 的 `num_workers`。
+- `--mem` 指整个作业在本机上申请的主机内存，不是每核内存，也不是 GPU 显存。模板明确申请了 24 GiB。需要 28 GiB 时，把这一行改为 `#SBATCH --mem=28G`，不必增加 CPU 数。不要使用 `--mem-per-cpu`。
+- **省略 `--mem` 时**，每个申请的 CPU 默认分配 2 GiB，最多 28 GiB。申请 8 个 CPU 默认得到 16 GiB，申请 16 个 CPU 则得到 28 GiB。显式申请超过上限会被拒绝。
+
+`cpu` 预处理队列的共享内存上限不适用于 GPU 训练。如需更多资源，请联系支持人员并说明任务需求。
 
 保存模板后，在项目目录中提交：
 
