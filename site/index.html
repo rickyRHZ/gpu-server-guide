@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Bilingual GPU server guides for medical imaging research. Connect, check your GPU and submit Slurm jobs.">
+  <title>GPU Server Guide · Medical Physics</title>
+  <style><!--guide.css--></style>
+</head>
+<body>
+  <header><div class="top">
+    <a class="wordmark" href="./index.html">
+      <svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="1" width="34" height="34" rx="9" fill="#066b65" stroke="none"/><path d="M8 18h5l3-9 4 18 3-9h5"/></svg>
+      <span>Medical Physics</span><span class="label">GPU Guide</span>
+    </a>
+    <div class="actions">
+      <a class="repo" href="https://github.com/rickyRHZ/gpu-server-guide">GitHub ↗</a>
+      <a id="language" href="#/182/zh">中文</a>
+    </div>
+  </div></header>
+  <div class="layout">
+    <aside>
+      <div class="side">
+        <label for="server" id="server-label">Server</label>
+        <select id="server"></select>
+        <label for="search" class="sr" id="search-label">Search guide</label>
+        <input type="search" id="search" autocomplete="off">
+        <nav aria-label="Contents" id="contents"></nav>
+        <button id="mobile" aria-expanded="false" aria-controls="contents">Contents</button>
+        <div id="empty" role="status" hidden></div>
+      </div>
+    </aside>
+    <main id="guide"></main>
+  </div>
+  <noscript>Open the <a href="https://github.com/rickyRHZ/gpu-server-guide#readme">Markdown guides on GitHub</a>.</noscript>
+  <script id="catalog" type="application/json"><!--catalog--></script>
+  <script><!--guide.js--></script>
+</body>
+</html>

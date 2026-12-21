@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Bilingual GPU server guides for medical imaging research. Connect, check your GPU and submit Slurm jobs.">
+  <title>GPU Server Guide · Medical Physics</title>
+  <style>*{box-sizing:border-box}
+:root{--ink:#142e46;--text:#30475c;--teal:#066b65;--line:#dce5ea;--mono:Consolas,"SFMono-Regular",monospace}
+body{margin:0;background:#fff;font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;color:var(--text)}
+header{position:sticky;top:0;background:white;border-bottom:1px solid var(--line);z-index:5}
+.top,.layout{max-width:1190px;width:92%;margin:auto}
+.top,.wordmark,.actions,.files{display:flex;align-items:center}
+.top{height:68px;justify-content:space-between}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+.wordmark{gap:12px;color:var(--ink);font-size:19px;font-weight:700;letter-spacing:-.45px}
+.wordmark:hover{text-decoration:none}
+.wordmark svg{color:white}
+.label{font-weight:450;padding-left:14px;border-left:1px solid #c8d4df;color:#506577;font-size:16px;letter-spacing:0}
+.actions{gap:22px;font-weight:600;font-size:14px}
+.repo{color:#486075}
+#language{border:1px solid #b8cecd;border-radius:7px;padding:3px 13px;text-align:center;min-width:68px}
+.layout{display:grid;grid-template-columns:265px minmax(0,790px);gap:clamp(32px,6vw,90px);align-items:stretch}
+aside{border-right:1px solid var(--line);padding-right:26px}
+.side{position:sticky;top:100px;margin-top:35px}
+label,.eyebrow{color:#587080;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+label{display:block;margin-bottom:6px}
+select,input,button{font:inherit;color:inherit}
+select,input{width:100%;border:1px solid #cfdae2;border-radius:7px;padding:9px 12px;margin:0 0 14px;background:white;font-size:14px}
+select{color:var(--ink);font-weight:600}
+input{background:#f6f9fb;padding:7px 12px}
+button{cursor:pointer}
+nav{display:grid;gap:5px;margin-top:10px}
+nav a{display:flex;align-items:baseline;gap:12px;padding:9px 10px;color:#465e73;font-size:14px;line-height:1.5;border-radius:6px}
+nav a[aria-current],nav a:hover{background:#e6f5f1;color:#00675f;text-decoration:none}
+nav a[aria-current]{font-weight:650}
+nav span{font:12px var(--mono);color:#657e90}
+#mobile,[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+main{min-width:0;padding:44px 0 15vh;overflow-wrap:anywhere}
+.eyebrow{color:var(--teal);display:flex;align-items:center;gap:10px}
+.eyebrow:before{content:"";height:2px;width:26px;background:var(--teal)}
+h1,h2{color:var(--ink);line-height:1.24;text-wrap:balance}
+h1{font-size:clamp(32px,4vw,46px);letter-spacing:-.04em;margin:9px 0 14px}
+h2{font-size:25px;letter-spacing:-.02em;margin:0 0 15px}
+.lead{font-size:17px;color:#476077;max-width:76ch}
+section{padding:30px 0 10px;border-top:1px solid var(--line);margin-top:24px;scroll-margin-top:75px}
+p{margin:12px 0}
+ul{padding-left:19px}
+li{margin-bottom:13px;padding-left:4px}
+li::marker{color:var(--teal)}
+strong{color:#173b4d}
+code{color:#0a5c61;background:#eff6f6;padding:2px 4px;border-radius:4px;font: .92em/1.65 var(--mono)}
+pre{margin:0;padding:14px 18px 17px;overflow-x:auto}
+pre code{color:#f0f8ff;background:transparent;padding:0}
+.snippet{background:#102a40;color:white;border-radius:10px;margin:18px 0}
+.toolbar{display:flex;align-items:center;justify-content:space-between;padding:6px 14px 6px 18px;border-bottom:1px solid #2c4659;color:#b5cfda;font:12px/1.6 var(--mono)}
+.toolbar button{font:600 12px/1.6 system-ui;border:0;background:#25475e;border-radius:4px;padding:3px 11px;color:#fff}
+.toolbar button:hover{background:#246f73}
+.files{gap:12px;flex-wrap:wrap;margin-top:18px}
+.files a{border:1px solid #b6d6d0;border-radius:7px;padding:8px 14px;font-size:15px;font-weight:600}
+.files a:hover,#language:hover{background:#eff8f6;text-decoration:none}
+#empty{font-size:14px;color:#687887}
+:focus-visible{outline:3px solid #3186ae;outline-offset:3px}
+@media(max-width:840px){
+.layout{display:block}.top{height:58px}.wordmark{gap:9px;font-size:17px}.wordmark svg{width:29px}
+.label{display:none}.actions{gap:14px;font-size:13px}
+aside{border:none;padding:0}.side{margin-top:16px;position:relative;top:0;display:grid;grid-template-columns:1fr auto;gap:9px}
+.side label{position:absolute;clip-path:inset(50%)}#server{grid-area:1/1}#mobile{grid-area:1/2;display:block!important;padding:0 13px;background:#eef7f6;color:#0b665f;font-size:14px;border:1px solid #c7ddd9;border-radius:7px}
+nav,#empty,#search{grid-column:1/-1}select,nav,input{margin:0}.side:not(.open) nav,.side:not(.open) #search{display:none}
+main{padding-top:29px}h2{font-size:22px}pre{padding:11px}pre code{font-size:14px}.lead{font-size:16px}
+}
+@media(max-width:410px){.repo{display:none}.top,.layout{width:90%}}
+@media print{aside,header,button,.toolbar{display:none}.layout{display:block}pre{white-space:pre-wrap;break-inside:avoid}pre code{color:black}h2{break-after:avoid}}
+</style>
+</head>
+<body>
+  <header><div class="top">
+    <a class="wordmark" href="./index.html">
+      <svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="1" width="34" height="34" rx="9" fill="#066b65" stroke="none"/><path d="M8 18h5l3-9 4 18 3-9h5"/></svg>
+      <span>Medical Physics</span><span class="label">GPU Guide</span>
+    </a>
+    <div class="actions">
+      <a class="repo" href="https://github.com/rickyRHZ/gpu-server-guide">GitHub ↗</a>
+      <a id="language" href="#/182/zh">中文</a>
+    </div>
+  </div></header>
+  <div class="layout">
+    <aside>
+      <div class="side">
+        <label for="server" id="server-label">Server</label>
+        <select id="server"></select>
+        <label for="search" class="sr" id="search-label">Search guide</label>
+        <input type="search" id="search" autocomplete="off">
+        <nav aria-label="Contents" id="contents"></nav>
+        <button id="mobile" aria-expanded="false" aria-controls="contents">Contents</button>
+        <div id="empty" role="status" hidden></div>
+      </div>
+    </aside>
+    <main id="guide"></main>
+  </div>
+  <noscript>Open the <a href="https://github.com/rickyRHZ/gpu-server-guide#readme">Markdown guides on GitHub</a>.</noscript>
+  <script id="catalog" type="application/json">{"guides": {"182": {"en": {"intro": "Use SSH or VS Code to edit your project. Submit training, debugging and preprocessing jobs through Slurm. This guide walks you from your first login to a verified GPU job.", "sections": [{"name": "Sign in", "body": "\u003cp>Connect to the university network, or use the university VPN off campus. In a local terminal or PowerShell, replace both placeholders with the username and server address sent to you privately.\u003c/p>\n\u003cpre>\u003ccode class=\"language-bash\">ssh YOUR_USERNAME@SERVER_HOST\n\u003c/code>\u003c/pre>\n\u003cp>Enter your initial password. If prompted for the \u003cstrong>current\u003c/strong> password, enter it again, then set and confirm a new one. If the connection closes, sign in again with the new password.\u003c/p>\n\u003cp>For VS Code, install \u003cstrong>Remote - SSH\u003c/strong> and choose \u003cstrong>Remote-SSH: Connect to Host\u003c/strong>. Use the same username and host. Selecting a Python interpreter does not allocate a GPU.\u003c/p>\n"}, {"name": "Run a GPU check", "body": "\u003cp>After signing in, use the \u003cstrong>Git clone command in your welcome email\u003c/strong> once to get the server-specific submission scripts. If you have already cloned them, skip that step. To submit the test, run the following on the server:\u003c/p>\n\u003cpre>\u003ccode class=\"language-bash\">cd &quot;$HOME/gpu-guide&quot;\nsbatch gpu-check.sbatch\nsqueue --me\n\u003c/code>\u003c/pre>\n\u003cp>If you see \u003ccode>Submitted batch job 123\u003c/code>, Slurm accepted the job. A short job may disappear from the queue before you check. Replace 123 below with your own job ID:\u003c/p>\n\u003cpre>\u003ccode class=\"language-bash\">sacct -X -j 123 -o JobID,State,Elapsed,ExitCode\ncat check-123.log\n\u003c/code>\u003c/pre>\n\u003cp>Look for \u003cstrong>GPU check passed\u003c/strong> in the log and \u003cstrong>COMPLETED\u003c/strong> with exit code \u003cstrong>0:0\u003c/strong> in the accounting record. If the job is still pending, let it start automatically.\u003c/p>\n"}, {"name": "Submit training", "body": "\u003cp>From your own project folder containing \u003ccode>train.py\u003c/code>, copy the template once. Review paths, time and resources before submitting it.\u003c/p>\n\u003cpre>\u003ccode class=\"language-bash\">cd &quot;$HOME/my-project&quot;\ncp -n &quot;$HOME/gpu-guide/train.sbatch&quot; ./train.sbatch\n\u003c/code>\u003c/pre>\n\u003cp>Once you have reviewed your copy:\u003c/p>\n\u003cpre>\u003ccode class=\"language-bash\">sbatch train.sbatch\n\u003c/code>\u003c/pre>\n\u003cp>For job 123, look for \u003ccode>train-123.log\u003c/code>. The supplied template exports \u003ccode>RUN_DIR\u003c/code>; configure your training code to write results and checkpoints there. A batch job continues after you disconnect.\u003c/p>\n"}, {"name": "Manage jobs", "body": "\u003cul>\n\u003cli>\u003cstrong>Pending\u003c/strong>: wait for scheduling. Do not resubmit a duplicate.\u003c/li>\n\u003cli>\u003cstrong>Running\u003c/strong>: check the job log. Do not override \u003ccode>CUDA_VISIBLE_DEVICES\u003c/code>.\u003c/li>\n\u003cli>\u003cstrong>Failed\u003c/strong>: review the exit code and the end of the log before trying again.\u003c/li>\n\u003cli>\u003cstrong>Cancel\u003c/strong>: only cancel your own job. Replace 123 with the correct ID.\u003c/li>\n\u003c/ul>\n\u003cpre>\u003ccode class=\"language-bash\">scancel 123\n\u003c/code>\u003c/pre>\n\u003cp>For CPU preprocessing or interactive debugging, use the submission examples from your server's local guide. Type \u003ccode>exit\u003c/code> when you finish an interactive session.\u003c/p>\n"}, {"name": "Environments and storage", "body": "\u003cp>Keep code and small configuration files in your home directory. Store datasets, model weights and checkpoints in your assigned data directory. Back up important results to approved storage. Check both space and file counts:\u003c/p>\n\u003cpre>\u003ccode class=\"language-bash\">quota -s\n\u003c/code>\u003c/pre>\n\u003cp>Use the medical imaging environment for segmentation and the vision-language environment for multimodal work. Use a personal environment for extra dependencies. Refer to the guide installed on your server for the exact paths.\u003c/p>\n"}, {"name": "Updates and help", "body": "\u003cp>To update the server-provided templates, run:\u003c/p>\n\u003cpre>\u003ccode class=\"language-bash\">git -C &quot;$HOME/gpu-guide&quot; pull --ff-only\n\u003c/code>\u003c/pre>\n\u003cp>This updates your local guide, not the copies in your project. If you need help, use the contact in your welcome email. Include the job ID and a short, de-identified error message. Never send credentials or patient data, or put them in Git, filenames or logs.\u003c/p>\n"}]}, "zh": {"intro": "用 SSH 或 VS Code 编辑代码、管理项目。训练、调试和预处理通过 Slurm 提交。按下面的步骤登录服务器，提交第一个 GPU 作业并检查结果。", "sections": [{"name": "首次登录", "body": "\u003cp>校内连接校园网，校外先连学校 VPN。在自己电脑的终端或 PowerShell 中输入下面的命令，把两个占位符换成单独收到的用户名和服务器地址。\u003c/p>\n\u003cpre>\u003ccode class=\"language-bash\">ssh YOUR_USERNAME@SERVER_HOST\n\u003c/code>\u003c/pre>\n\u003cp>输入初始密码。如果提示 \u003cstrong>Current password\u003c/strong>，再输入一次初始密码，然后设置并确认新密码。如果连接断开，用新密码重新登录。\u003c/p>\n\u003cp>使用 VS Code 时，先完成首次改密，再安装 \u003cstrong>Remote - SSH\u003c/strong> 扩展，选择 \u003cstrong>Remote-SSH: Connect to Host\u003c/strong>，填写相同的用户名和地址。选择 Python 解释器不会分配 GPU。\u003c/p>\n"}, {"name": "GPU 自检", "body": "\u003cp>登录后，先执行\u003cstrong>开户邮件中的 Git 克隆命令\u003c/strong>，获取这台服务器专用的提交脚本。已克隆的用户可直接在服务器终端运行：\u003c/p>\n\u003cpre>\u003ccode class=\"language-bash\">cd &quot;$HOME/gpu-guide&quot;\nsbatch gpu-check.sbatch\nsqueue --me\n\u003c/code>\u003c/pre>\n\u003cp>看到 \u003ccode>Submitted batch job 123\u003c/code> 代表已提交。短作业可能很快从队列中消失。把下面的 123 替换成实际任务号，再查运行记录和日志：\u003c/p>\n\u003cpre>\u003ccode class=\"language-bash\">sacct -X -j 123 -o JobID,State,Elapsed,ExitCode\ncat check-123.log\n\u003c/code>\u003c/pre>\n\u003cp>日志出现 \u003cstrong>GPU check passed\u003c/strong>，且记录显示 \u003cstrong>COMPLETED\u003c/strong>、退出码 \u003cstrong>0:0\u003c/strong>，表示自检通过。如果还在排队，等待系统自动启动即可。\u003c/p>\n"}, {"name": "提交训练", "body": "\u003cp>进入自己的项目目录（示例目录中已有 \u003ccode>train.py\u003c/code>），复制模板。检查项目路径、时长和资源申请后再提交。\u003c/p>\n\u003cpre>\u003ccode class=\"language-bash\">cd &quot;$HOME/my-project&quot;\ncp -n &quot;$HOME/gpu-guide/train.sbatch&quot; ./train.sbatch\n\u003c/code>\u003c/pre>\n\u003cp>确认已修改好项目内的模板，再运行：\u003c/p>\n\u003cpre>\u003ccode class=\"language-bash\">sbatch train.sbatch\n\u003c/code>\u003c/pre>\n\u003cp>以作业 123 为例，日志是 \u003ccode>train-123.log\u003c/code>。模板会导出 \u003ccode>RUN_DIR\u003c/code>，训练代码应读取该变量并将结果与检查点保存到对应目录。批处理作业提交后，断开 SSH 不影响运行。\u003c/p>\n"}, {"name": "管理作业", "body": "\u003cul>\n\u003cli>\u003cstrong>排队中\u003c/strong>：系统会自动调度，不要重复提交。\u003c/li>\n\u003cli>\u003cstrong>运行中\u003c/strong>：查看作业日志。不要手动修改 \u003ccode>CUDA_VISIBLE_DEVICES\u003c/code>。\u003c/li>\n\u003cli>\u003cstrong>失败\u003c/strong>：重新提交前，先看退出码和日志末尾的报错。\u003c/li>\n\u003cli>\u003cstrong>取消\u003c/strong>：仅取消自己的作业，确认后把 123 换成对应任务号。\u003c/li>\n\u003c/ul>\n\u003cpre>\u003ccode class=\"language-bash\">scancel 123\n\u003c/code>\u003c/pre>\n\u003cp>CPU 预处理和交互调试请参考服务器本地指南中的提交示例。交互结束后输入 \u003ccode>exit\u003c/code> 释放资源。\u003c/p>\n"}, {"name": "环境和存储", "body": "\u003cp>代码和小型配置放在家目录，数据集、模型权重和检查点放在分配给自己的数据目录。重要结果请另存到实验室指定的备份存储。查看空间和文件数：\u003c/p>\n\u003cpre>\u003ccode class=\"language-bash\">quota -s\n\u003c/code>\u003c/pre>\n\u003cp>影像分割使用医学影像环境，多模态任务使用视觉语言环境。额外依赖请安装在个人环境中。具体路径以所选服务器上的本地指南为准。\u003c/p>\n"}, {"name": "更新与求助", "body": "\u003cp>更新服务器提供的指南和模板：\u003c/p>\n\u003cpre>\u003ccode class=\"language-bash\">git -C &quot;$HOME/gpu-guide&quot; pull --ff-only\n\u003c/code>\u003c/pre>\n\u003cp>这条命令不会更新已经复制到项目目录里的文件。需要帮助时，请联系开户邮件中的支持人员，附上任务号和简短的脱敏报错。不要发送密码或患者信息，也不要将这些内容写入 Git、文件名或日志。\u003c/p>\n"}]}}}, "examples": {"gpu_check.py": "IiIiUnVuIGluc2lkZSBhIEdQVSBhbGxvY2F0aW9uIHdpdGggYSBDVURBLWVuYWJsZWQgYnVpbGQgb2YgUHlUb3JjaC4iIiIKaW1wb3J0IHRvcmNoCgoKZGVmIG1haW4oKToKICAgIGlmIG5vdCB0b3JjaC5jdWRhLmlzX2F2YWlsYWJsZSgpOgogICAgICAgIHJhaXNlIFN5c3RlbUV4aXQoIk5vIENVREEgZGV2aWNlLiBDaGVjayB0aGUgam9iIGFsbG9jYXRpb24gYW5kIFB5dGhvbiBlbnZpcm9ubWVudC4iKQogICAgeCA9IHRvcmNoLm9uZXMoKDEyOCwgMTI4KSwgZGV2aWNlPSJjdWRhIikKICAgIGlmICh4IEAgeCkuc3VtKCkuaXRlbSgpICE9IDEyOCAqKiAzOgogICAgICAgIHJhaXNlIFN5c3RlbUV4aXQoIlVuZXhwZWN0ZWQgbWF0cml4IHByb2R1Y3QuIikKICAgIHByaW50KCJHUFUgY2hlY2sgcGFzc2VkIikKCgppZiBfX25hbWVfXyA9PSAiX19tYWluX18iOgogICAgbWFpbigpCg==", "train_example.py": "IiIiQSBzaG9ydCB0cmFpbmluZyBleGVyY2lzZSB1c2luZyBvbmx5IHN5bnRoZXRpYyAzRCB2b2x1bWVzLCBub3QgcmVzZWFyY2ggZGF0YS4iIiIKaW1wb3J0IHRvcmNoCmZyb20gdG9yY2ggaW1wb3J0IG5uCgoKZGVmIG1haW4oKToKICAgIGlmIG5vdCB0b3JjaC5jdWRhLmlzX2F2YWlsYWJsZSgpOgogICAgICAgIHJhaXNlIFN5c3RlbUV4aXQoIlN0YXJ0IHRoaXMgZXhhbXBsZSBpbiBhIEdQVSBhbGxvY2F0aW9uIHdpdGggUHlUb3JjaC4iKQogICAgdG9yY2gubWFudWFsX3NlZWQoNykKICAgIG1vZGVsID0gbm4uU2VxdWVudGlhbCgKICAgICAgICBubi5Db252M2QoMSwgNCwgMywgcGFkZGluZz0xKSwKICAgICAgICBubi5SZUxVKCksCiAgICAgICAgbm4uQ29udjNkKDQsIDEsIDEpLAogICAgKS50bygiY3VkYSIpCiAgICBvcHRpbWl6ZXIgPSB0b3JjaC5vcHRpbS5BZGFtKG1vZGVsLnBhcmFtZXRlcnMoKSwgbHI9MC4wMSkKICAgIHZvbHVtZSA9IHRvcmNoLnJhbmRuKDIsIDEsIDI0LCAyNCwgMjQsIGRldmljZT0iY3VkYSIpCiAgICB0YXJnZXQgPSAodm9sdW1lID4gMCkuZmxvYXQoKQogICAgbG9zc19mbiA9IG5uLkJDRVdpdGhMb2dpdHNMb3NzKCkKICAgIGZvciBzdGVwIGluIHJhbmdlKDEsIDExKToKICAgICAgICBvcHRpbWl6ZXIuemVyb19ncmFkKHNldF90b19ub25lPVRydWUpCiAgICAgICAgbG9zcyA9IGxvc3NfZm4obW9kZWwodm9sdW1lKSwgdGFyZ2V0KQogICAgICAgIGxvc3MuYmFja3dhcmQoKQogICAgICAgIG9wdGltaXplci5zdGVwKCkKICAgICAgICBwcmludChmIlN0ZXAge3N0ZXA6MDJkfSB8IGxvc3Mge2xvc3MuaXRlbSgpOi40Zn0iLCBmbHVzaD1UcnVlKQoKCmlmIF9fbmFtZV9fID09ICJfX21haW5fXyI6CiAgICBtYWluKCkK"}}</script>
+  <script>"use strict";
+const byId = id => document.getElementById(id);
+const catalog = JSON.parse(byId("catalog").textContent);
+const downloads = catalog.examples;
+const servers = Object.keys(catalog.guides);
+const picker = byId("server"), nav = byId("contents"), main = byId("guide"), search = byId("search");
+const side = document.querySelector(".side");
+const mobile = byId("mobile");
+let sid, lang, sections, labels;
+function node(tag, text, cls) {
+  const el = document.createElement(tag);
+  if (text) el.textContent = text;
+  if (cls) el.className = cls;
+  return el;
+}
+function route(id, locale, index = 0) {
+  return "#/" + id + "/" + locale + (index ? "/" + index : "");
+}
+function menu(open) {
+  side.classList.toggle("open", open);
+  mobile.setAttribute("aria-expanded", String(open));
+}
+function filter() {
+  const term = search.value.toLowerCase().trim();
+  let count = 0;
+  [...nav.children].forEach((link, i) => {
+    link.hidden = !sections[i].textContent.toLowerCase().includes(term);
+    if (!link.hidden) count++;
+  });
+  byId("empty").hidden = !!count;
+}
+function focusSection(index) {
+  [...nav.children].forEach((a, i) => {
+    if (i + 1 === index) a.setAttribute("aria-current", "location");
+    else a.removeAttribute("aria-current");
+  });
+  byId("language").href = route(sid, lang === "en" ? "zh" : "en", index);
+}
+function snippet(pre, local) {
+  const box = node("div", "", "snippet");
+  const bar = node("div", local ? labels.local : "Bash · " + sid, "toolbar");
+  const btn = node("button", labels.copy);
+  btn.setAttribute("aria-live", "polite");
+  btn.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(pre.textContent.trimEnd());
+      btn.textContent = labels.copied;
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(pre);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      btn.textContent = labels.manual;
+    }
+    setTimeout(() => {btn.textContent = labels.copy;}, 1800);
+  };
+  bar.append(btn);
+  pre.replaceWith(box);
+  box.append(bar, pre);
+}
+function draw(id, locale) {
+  sid = id;
+  lang = locale;
+  const zh = lang === "zh";
+  labels = zh ? {
+    title:"GPU 服务器使用指南", server:"服务器", search:"搜索本页内容", toc:"目录", none:"没有找到匹配的章节。",
+    copy:"复制", copied:"已复制", manual:"请手动复制", local:"本地终端", downloads:"脚本下载",
+    note:"以下是通用 PyTorch 示例，使用模拟数据。请在已分配的 GPU 作业内运行。服务器专用的提交脚本见开户邮件。"
+  } : {
+    title:"GPU server guide", server:"Server", search:"Search this guide", toc:"Contents", none:"No matching sections.",
+    copy:"Copy", copied:"Copied", manual:"Copy selection", local:"Local terminal", downloads:"Download scripts",
+    note:"These PyTorch examples use synthetic data. Run them inside an allocated GPU job. For server-specific submission scripts, follow your welcome email."
+  };
+  document.documentElement.lang = zh ? "zh-CN" : "en";
+  document.title = labels.title + " · " + sid + " | Medical Physics";
+  byId("language").textContent = zh ? "English" : "中文";
+  byId("server-label").textContent = labels.server;
+  byId("empty").textContent = labels.none;
+  search.placeholder = byId("search-label").textContent = labels.search;
+  search.value = "";
+  mobile.textContent = labels.toc + " ☰";
+  nav.setAttribute("aria-label", labels.toc);
+  picker.value = id;
+  const page = catalog.guides[id][lang];
+  main.replaceChildren(node("div", labels.server + " " + sid + "  /  Quick start", "eyebrow"),
+                       node("h1", labels.title), node("p", page.intro, "lead"));
+  nav.replaceChildren();
+  const rows = [...page.sections, {name: labels.downloads}];
+  sections = rows.map(({name, body}, i) => {
+    const link = node("a");
+    link.href = route(id, lang, i + 1);
+    link.append(node("span", String(i + 1).padStart(2,"0")), name);
+    link.onclick = () => {
+      menu(false);
+      search.value = "";
+      filter();
+      if (location.hash === link.hash) show();
+    };
+    nav.append(link);
+    const section = node("section");
+    section.append(node("h2", name));
+    if (body) {
+      // Only pre-rendered Markdown with raw HTML disabled, never URL or input text.
+      section.insertAdjacentHTML("beforeend", body);
+      section.querySelectorAll("pre").forEach(pre => snippet(pre, i === 0));
+    } else {
+      const files = node("div", "", "files");
+      for (const [file, data] of Object.entries(downloads)) {
+        const a = node("a", file + " ↓");
+        a.download = file;
+        a.href = "data:application/octet-stream;base64," + data;
+        files.append(a);
+      }
+      section.append(node("p", labels.note), files);
+    }
+    main.append(section);
+    return section;
+  });
+  byId("empty").hidden = true;
+}
+function show() {
+  const [,id = servers[0], locale = "en", part] = location.hash.split("/");
+  if (!servers.includes(id) || !["en","zh"].includes(locale)) {
+    location.replace(route(servers[0],"en"));
+    return;
+  }
+  menu(false);
+  if (id !== sid || locale !== lang) draw(id, locale);
+  const index = sections[Number(part) - 1] ? Number(part) : 0;
+  if (index) sections[index-1].scrollIntoView();
+  else window.scrollTo(0,0);
+  focusSection(index);
+}
+servers.forEach(id => picker.add(new Option("GPU " + id, id)));
+picker.onchange = () => {location.hash = route(picker.value, lang);};
+mobile.onclick = () => menu(!side.classList.contains("open"));
+search.oninput = filter;
+search.onkeydown = e => {
+  if (e.key === "Enter") nav.querySelector("a:not([hidden])")?.click();
+  if (e.key === "Escape") {search.value = ""; filter();}
+};
+window.addEventListener("hashchange",show);
+window.addEventListener("scroll",() => {
+  if (!sections || side.classList.contains("open")) return;
+  const current = sections.filter(s => s.getBoundingClientRect().top <= 98).length;
+  const bottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+  focusSection(bottom ? sections.length : current);
+},{passive:true});
+show();
+</script>
+</body>
+</html>
