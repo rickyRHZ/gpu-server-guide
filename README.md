@@ -1,4 +1,4 @@
-# GPU Server Guide · 医学物理 GPU 服务器指南
+# DKU MP GPU Server Guide · GPU 服务器指南
 
 **[English guide](https://rickyrhz.github.io/gpu-server-guide/#/182/en) · [中文指南](https://rickyrhz.github.io/gpu-server-guide/#/182/zh)**
 

@@ -73,7 +73,7 @@ function draw(id, locale) {
     note:"These PyTorch examples use synthetic data. Run them inside an allocated GPU job. For server-specific submission scripts, follow your welcome email."
   };
   document.documentElement.lang = zh ? "zh-CN" : "en";
-  document.title = labels.title + " · " + sid + " | Medical Physics";
+  document.title = labels.title + " · " + sid + " | DKU MP";
   byId("language").textContent = zh ? "English" : "中文";
   byId("server-label").textContent = labels.server;
   byId("empty").textContent = labels.none;

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Bilingual GPU server guides for medical imaging research. Connect, check your GPU and submit Slurm jobs.">
-  <title>GPU Server Guide · Medical Physics</title>
+  <title>GPU Server Guide · DKU MP</title>
   <style>*{box-sizing:border-box}
 :root{--ink:#142e46;--text:#30475c;--teal:#066b65;--line:#dce5ea;--mono:Consolas,"SFMono-Regular",monospace}
 body{margin:0;background:#fff;font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;color:var(--text)}
@@ -79,7 +79,7 @@ main{padding-top:29px}h2{font-size:22px}pre{padding:11px}pre code{font-size:14px
   <header><div class="top">
     <a class="wordmark" href="./index.html">
       <svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="1" width="34" height="34" rx="9" fill="#066b65" stroke="none"/><path d="M8 18h5l3-9 4 18 3-9h5"/></svg>
-      <span>Medical Physics</span><span class="label">GPU Guide</span>
+      <span>DKU MP</span><span class="label">GPU Guide</span>
     </a>
     <div class="actions">
       <a class="repo" href="https://github.com/rickyRHZ/gpu-server-guide">GitHub ↗</a>
@@ -177,7 +177,7 @@ function draw(id, locale) {
     note:"These PyTorch examples use synthetic data. Run them inside an allocated GPU job. For server-specific submission scripts, follow your welcome email."
   };
   document.documentElement.lang = zh ? "zh-CN" : "en";
-  document.title = labels.title + " · " + sid + " | Medical Physics";
+  document.title = labels.title + " · " + sid + " | DKU MP";
   byId("language").textContent = zh ? "English" : "中文";
   byId("server-label").textContent = labels.server;
   byId("empty").textContent = labels.none;
